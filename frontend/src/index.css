@@ -1,19 +1,206 @@
+/* Quantum Broadband · Business Billing design system
+ * Glass (frosted, backdrop-blur, soft borders) + emboss (neumorphic raised cards/buttons, inset inputs).
+ * Fonts are bundled (no Google Fonts request): Russo One for brand/headings, Source Sans/Serif Pro for text. */
+@font-face { font-family: 'Russo One'; src: url('./assets/fonts/RussoOne-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Sans Pro'; src: url('./assets/fonts/SourceSansPro-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Sans Pro'; src: url('./assets/fonts/SourceSansPro-It.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Source Sans Pro'; src: url('./assets/fonts/SourceSansPro-Semibold.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: 'Source Sans Pro'; src: url('./assets/fonts/SourceSansPro-Bold.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: 'Source Serif Pro'; src: url('./assets/fonts/SourceSerifPro-Semibold.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: 'Source Serif Pro'; src: url('./assets/fonts/SourceSerifPro-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Source Serif Pro'; src: url('./assets/fonts/SourceSerifPro-It.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light dark;
+@layer base {
+  :root {
+    /* Overlay scale: keep dialogs, drawers and toasts above glass cards (backdrop-filter stacking contexts). */
+    --z-sticky: 30;
+    --z-sidebar-backdrop: 40;
+    --z-sidebar: 50;
+    --z-drawer: 70;
+    --z-modal: 80;
+    --z-toast: 90;
+    --qb-red: #7a1218;
+    --qb-red-bright: #c11d2c;
+    --qb-green: #1f9d55;
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.75);
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply text-gray-900 antialiased font-sans;
+    background-color: #f3eeee;
+    background-image:
+      radial-gradient(900px 600px at -10% -10%, rgba(193, 29, 44, 0.16), transparent 60%),
+      radial-gradient(800px 600px at 110% 0%, rgba(31, 157, 85, 0.12), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, rgba(122, 18, 24, 0.12), transparent 60%),
+      linear-gradient(180deg, #f7f3f3 0%, #efe8e8 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, .font-heading { font-family: 'Russo One', system-ui, sans-serif; letter-spacing: 0.01em; font-weight: 400; }
+  h1 { @apply text-gray-900; }
+  ::selection { background: rgba(193, 29, 44, 0.22); }
+  :focus-visible { outline: 2px solid rgba(193, 29, 44, 0.55); outline-offset: 2px; }
+  input[type='checkbox'], input[type='radio'] { accent-color: #7a1218; }
+  .font-mono, td, .stat-value { font-variant-numeric: tabular-nums; }
 }
 
-html,
-body,
-#root {
-  height: 100%;
+@layer components {
+  /* ---------- surfaces ---------- */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+  }
+  /* Full-height sidebar rail: the wrapper stretches with the page, the sidebar inside stays pinned. */
+  @media (min-width: 1024px) {
+    .sidebar-rail { background: linear-gradient(180deg, #3f080b 0%, #5c0d12 40%, #7a1218 100%); box-shadow: 8px 0 30px -12px rgba(54, 7, 10, 0.6); }
+    .sidebar-rail > aside { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  .glass-dark {
+    background: linear-gradient(160deg, rgba(54, 7, 10, 0.92) 0%, rgba(92, 13, 18, 0.9) 45%, rgba(122, 18, 24, 0.88) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .card {
+    @apply glass rounded-2xl shadow-emboss;
+  }
+  .card-pad { @apply p-5 sm:p-6; }
+  .card-header { @apply flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-white/70; }
+  .card-title { @apply font-brand text-base text-gray-900; }
+  .emboss { @apply shadow-emboss; }
+  .inset-well { @apply rounded-xl shadow-inset bg-white/50; }
+
+  /* ---------- layout ---------- */
+  .page { @apply mx-auto w-full px-3 py-5 sm:px-6 sm:py-7 lg:w-[90%] lg:px-0; }
+  .page-header { @apply mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between; }
+  .page-title { @apply font-brand text-2xl sm:text-3xl text-gray-900; }
+  .page-subtitle { @apply mt-1 text-sm text-gray-600; }
+  .section-title { @apply font-brand text-lg text-gray-900 mb-4; }
+
+  /* ---------- buttons (raised, press to inset) ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-150 select-none whitespace-nowrap
+      disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn-primary {
+    @apply text-white shadow-glow;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 60%), linear-gradient(135deg, #7a1218 0%, #a3172a 50%, #d0202f 100%);
+    box-shadow: 0 8px 20px -8px rgba(184, 31, 45, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-primary:active:not(:disabled) { box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35); }
+  .btn-success {
+    @apply text-white;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 60%), linear-gradient(135deg, #157a41 0%, #1f9d55 100%);
+    box-shadow: 0 8px 20px -8px rgba(31, 157, 85, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  }
+  .btn-success:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn-secondary {
+    @apply text-gray-800 bg-white/75 border border-white shadow-emboss-sm hover:bg-white hover:text-primary-800;
+  }
+  .btn-secondary:active:not(:disabled) { @apply shadow-inset; }
+  .btn-danger {
+    @apply text-danger-700 bg-white/75 border border-danger-100 shadow-emboss-sm hover:bg-danger-50;
+  }
+  .btn-ghost { @apply text-gray-700 hover:bg-white/60 hover:text-primary-800; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .btn-icon { @apply p-2 rounded-xl; }
+
+  /* ---------- form controls (inset) ---------- */
+  .input {
+    @apply block w-full rounded-xl border border-white/80 bg-white/60 px-3.5 py-2.5 text-sm text-gray-900
+      placeholder:text-gray-400 shadow-inset transition
+      focus:border-primary-300 focus:bg-white/90 focus:outline-none focus:ring-2 focus:ring-primary-500/25
+      disabled:opacity-60;
+  }
+  .input-error, .input[aria-invalid='true'] { @apply border-danger-400 bg-danger-50/70 ring-2 ring-danger-500/20; }
+  select.input { @apply pr-8; }
+  textarea.input { @apply min-h-[84px]; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-600; }
+  .help { @apply mt-1 text-xs text-gray-500; }
+  .toggle {
+    @apply relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full shadow-inset transition-colors bg-gray-200;
+  }
+  .toggle[data-on='true'] { background-image: linear-gradient(135deg, #157a41, #22a35a); }
+  .toggle > span { @apply inline-block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow-emboss-sm transition-transform; }
+  .toggle[data-on='true'] > span { @apply translate-x-[22px]; }
+
+  /* ---------- badges ---------- */
+  .badge { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize; }
+  .badge-success { @apply border-success-200 bg-success-50 text-success-800; }
+  .badge-warning { @apply border-warning-200 bg-warning-50 text-warning-800; }
+  .badge-danger { @apply border-danger-200 bg-danger-50 text-danger-700; }
+  .badge-info { @apply border-primary-200 bg-primary-50 text-primary-800; }
+  .badge-gray { @apply border-gray-200 bg-white/70 text-gray-700; }
+
+  /* ---------- tables ---------- */
+  .table { @apply min-w-full text-sm; }
+  .table thead th {
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-primary-900/80 bg-white/40 border-b border-primary-900/10;
+  }
+  .table td { @apply px-4 py-3 text-gray-900 border-b border-gray-900/5; }
+  .table tbody tr { @apply transition-colors hover:bg-white/55; }
+  .table-wrap { @apply overflow-x-auto; }
+
+  /* ---------- KPI tile ---------- */
+  .stat { @apply card card-pad relative overflow-hidden; }
+  .stat-label { @apply text-xs font-semibold uppercase tracking-wide text-gray-600; }
+  .stat-value { @apply mt-2 font-brand text-2xl text-gray-900; }
+  .stat-icon { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-glow; background-image: linear-gradient(135deg, #7a1218, #d0202f); }
+  .stat-icon-green { @apply shadow-glow-green; background-image: linear-gradient(135deg, #157a41, #22a35a); }
+
+  .z-sticky { z-index: var(--z-sticky); }
+  .z-sidebar-backdrop { z-index: var(--z-sidebar-backdrop); }
+  .z-sidebar { z-index: var(--z-sidebar); }
+  .z-drawer { z-index: var(--z-drawer); }
+  .z-modal { z-index: var(--z-modal); }
+  .z-toast { z-index: var(--z-toast); }
+  .spinner { @apply h-8 w-8 animate-spin rounded-full border-4 border-primary-600 border-t-transparent; }
+  .link { @apply font-semibold text-primary-700 hover:text-primary-900 hover:underline; }
+  .divider { @apply border-t border-gray-900/10; }
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+/* ---------- legacy page compatibility ----------
+ * Older pages use plain utility combos; give them the same glass + emboss look without rewriting each page. */
+main .bg-white.rounded-lg.shadow,
+main .bg-white.rounded-lg.shadow-sm,
+main .bg-white.shadow.rounded-lg,
+main .bg-white.rounded-xl.shadow {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow: 6px 6px 14px rgba(122, 18, 24, 0.1), -6px -6px 14px rgba(255, 255, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+main .max-w-7xl > h1, main h1.text-2xl, main h1.text-3xl { font-family: 'Russo One', system-ui, sans-serif; font-weight: 400; }
+main .border-gray-200 { border-color: rgba(17, 24, 39, 0.08); }
+main .bg-gray-50 { background-color: rgba(255, 255, 255, 0.45); }
+main .hover\:bg-gray-50:hover { background-color: rgba(255, 255, 255, 0.6); }
+main .border-slate-200 { border-color: rgba(17, 24, 39, 0.08); }
+main .bg-slate-50 { background-color: rgba(255, 255, 255, 0.45); }
+main .hover\:bg-slate-50:hover { background-color: rgba(255, 255, 255, 0.6); }
+
+/* ---------- print: only the invoice/statement sheet ---------- */
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff !important; }
+  .no-print, aside, header.app-topbar { display: none !important; }
+  main { overflow: visible !important; }
+  .print-sheet { box-shadow: none !important; margin: 0 !important; border: 0 !important; transform: none !important; }
+  [data-sheet-wrap] { height: auto !important; }
+  .page { padding: 0 !important; max-width: none !important; }
+  .card { background: none !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .card-header { display: none !important; }
+  .card-pad, .print-plain { padding: 0 !important; background: none !important; box-shadow: none !important; }
 }

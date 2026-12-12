@@ -72,7 +72,7 @@ function coreStatusBadgeClass(status: string): string {
     case "available":
       return "bg-green-100 text-green-700";
     case "reserved":
-      return "bg-blue-100 text-blue-700";
+      return "bg-primary-100 text-primary-700";
     case "in_use":
       return "bg-amber-100 text-amber-700";
     case "faulty":
@@ -108,7 +108,7 @@ export function FiberManagement() {
   if (!canRead) return <NoAccess />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Fiber Management"
         subtitle="Manage fiber cables, cores and splices."

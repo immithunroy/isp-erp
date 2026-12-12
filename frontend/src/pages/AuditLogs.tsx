@@ -55,7 +55,7 @@ export function AuditLogs() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader title="Audit Logs" subtitle="Immutable record of user actions across the system." />
 
       <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
@@ -98,7 +98,7 @@ export function AuditLogs() {
             <button
               type="button"
               onClick={applyFilters}
-              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
             >
               Filter
             </button>

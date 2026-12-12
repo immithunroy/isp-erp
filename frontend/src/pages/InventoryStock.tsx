@@ -42,8 +42,8 @@ const MOVEMENT_TYPE_CONFIG: Record<MovementType, { label: string; badge: string 
   receipt: { label: "Receipt", badge: "bg-green-100 text-green-700" },
   issue: { label: "Issue", badge: "bg-red-100 text-red-700" },
   adjustment: { label: "Adjustment", badge: "bg-amber-100 text-amber-700" },
-  transfer_in: { label: "Transfer in", badge: "bg-blue-100 text-blue-700" },
-  transfer_out: { label: "Transfer out", badge: "bg-blue-100 text-blue-700" },
+  transfer_in: { label: "Transfer in", badge: "bg-primary-100 text-primary-700" },
+  transfer_out: { label: "Transfer out", badge: "bg-primary-100 text-primary-700" },
 };
 
 const MOVEMENT_TYPE_OPTIONS: { value: ManualMovementType; label: string; hint: string }[] = [
@@ -224,7 +224,7 @@ export function InventoryStock() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Stock"
         subtitle="Stock on hand per warehouse, and the movement ledger behind it."
@@ -332,7 +332,7 @@ export function InventoryStock() {
                 <button
                   type="button"
                   onClick={applyLevelFilters}
-                  className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+                  className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
                 >
                   Filter
                 </button>
@@ -495,7 +495,7 @@ export function InventoryStock() {
                     <button
                       type="button"
                       onClick={applyMovementFilters}
-                      className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+                      className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
                     >
                       Filter
                     </button>

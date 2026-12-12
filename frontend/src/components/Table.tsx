@@ -3,33 +3,29 @@ import { cn } from "../lib/utils";
 
 export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200">
-      <table className={cn("w-full text-left text-sm", className)} {...props} />
+    <div className="table-wrap card overflow-hidden">
+      <table className={cn("table min-w-full text-left", className)} {...props} />
     </div>
   );
 }
 
 export function TableHead({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return (
-    <thead className={cn("border-b border-slate-200 bg-slate-50", className)} {...props} />
-  );
+  return <thead className={className} {...props} />;
 }
 
 export function TableBody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn("divide-y divide-slate-100", className)} {...props} />;
+  return <tbody className={className} {...props} />;
 }
 
 export function Tr({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  return (
-    <tr className={cn("hover:bg-slate-50", className)} {...props} />
-  );
+  return <tr className={cn("transition-colors hover:bg-white/55", className)} {...props} />;
 }
 
 export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
       className={cn(
-        "px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500",
+        "border-b border-primary-900/10 bg-white/40 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-primary-900/80",
         className,
       )}
       {...props}
@@ -38,7 +34,7 @@ export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElemen
 }
 
 export function Td({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-4 py-2.5 text-slate-700", className)} {...props} />;
+  return <td className={cn("border-b border-gray-900/5 px-4 py-3 text-gray-900", className)} {...props} />;
 }
 
 export function Pagination({
@@ -53,7 +49,7 @@ export function Pagination({
   total?: number;
 }) {
   return (
-    <div className="flex items-center justify-between px-1 py-3 text-sm text-slate-500">
+    <div className="flex items-center justify-between px-1 py-3 text-sm text-gray-500">
       <div>
         {total !== undefined && <span>{total} total &middot; </span>}
         <span>
@@ -67,7 +63,7 @@ export function Pagination({
         {page > 1 && (
           <PaginationButton onClick={() => onPage(page - 1)}>{page - 1}</PaginationButton>
         )}
-        <PaginationButton disabled className="border-brand bg-brand text-white">
+        <PaginationButton disabled className="btn-primary border-0 text-white">
           {page}
         </PaginationButton>
         {page < pages && (
@@ -88,7 +84,7 @@ function PaginationButton({
   return (
     <button
       className={cn(
-        "rounded border border-slate-300 px-2.5 py-1 disabled:cursor-not-allowed disabled:opacity-50",
+        "btn btn-secondary btn-sm rounded-lg border border-white/80 px-3 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

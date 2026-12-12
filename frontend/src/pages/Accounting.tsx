@@ -122,7 +122,7 @@ export function Accounting() {
   const accounts = allAccountsQ.data?.items ?? [];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Accounting"
         subtitle="Chart of accounts, double-entry journals, ledger and financial reports. Posted entries are immutable — correct them with a reversal."

@@ -79,7 +79,7 @@ export function Designations() {
   if (!canRead) return <NoAccess />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Designations"
         subtitle="Job titles and grades across departments."

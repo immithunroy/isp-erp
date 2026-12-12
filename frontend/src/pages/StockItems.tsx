@@ -156,7 +156,7 @@ export function StockItems() {
   if (!canRead) return <NoAccess />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Stock Items"
         subtitle="Catalog of everything that can be held in a warehouse."
@@ -237,7 +237,7 @@ export function StockItems() {
             <button
               type="button"
               onClick={applyFilters}
-              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
             >
               Filter
             </button>

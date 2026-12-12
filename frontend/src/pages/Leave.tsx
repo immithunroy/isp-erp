@@ -39,7 +39,7 @@ export function Leave() {
   if (!canRead) return <NoAccess />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader title="Leave" subtitle="Leave types, requests and balances." />
 
       <div className="rounded-lg border border-slate-200 bg-white shadow-sm">

@@ -95,7 +95,7 @@ export function Users() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Users"
         subtitle="Manage user accounts and access."

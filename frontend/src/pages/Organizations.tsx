@@ -110,7 +110,7 @@ export function Organizations() {
   if (!canRead) return <NoAccess />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Organizations"
         subtitle="Manage organizations, branches and departments."

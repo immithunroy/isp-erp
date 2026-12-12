@@ -8,6 +8,7 @@ import { ApiError } from "../lib/api";
 import { Button } from "../components/Button";
 import { Input } from "../components/Input";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/Card";
+import { BrandMark } from "../components/ui";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email"),
@@ -42,8 +43,14 @@ export function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-      <Card className="w-full max-w-sm">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4" style={{ background: "linear-gradient(135deg,#36070a 0%,#5c0d12 40%,#7a1218 75%,#c11d2c 100%)" }}>
+      <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-16 h-[28rem] w-[28rem] rounded-full bg-success-500/20 blur-3xl" />
+      <div className="relative w-full max-w-sm space-y-4">
+        <div className="flex justify-center">
+          <BrandMark size={34} light />
+        </div>
+      <Card className="rounded-3xl border-white/75 bg-white/80 shadow-2xl backdrop-blur-2xl">
         <CardHeader>
           <CardTitle>ISP Operations ERP</CardTitle>
           <p className="mt-1 text-sm text-slate-500">Sign in to your account</p>
@@ -51,14 +58,14 @@ export function Login() {
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <div className="space-y-1">
-              <label htmlFor="email" className="text-sm font-medium">
+              <label htmlFor="email" className="label">
                 Email
               </label>
               <Input id="email" type="email" autoComplete="username" {...register("email")} />
-              {errors.email && <p className="text-xs text-red-600">{errors.email.message}</p>}
+              {errors.email && <p className="text-xs text-danger-600">{errors.email.message}</p>}
             </div>
             <div className="space-y-1">
-              <label htmlFor="password" className="text-sm font-medium">
+              <label htmlFor="password" className="label">
                 Password
               </label>
               <Input
@@ -68,11 +75,11 @@ export function Login() {
                 {...register("password")}
               />
               {errors.password && (
-                <p className="text-xs text-red-600">{errors.password.message}</p>
+                <p className="text-xs text-danger-600">{errors.password.message}</p>
               )}
             </div>
             {serverError && (
-              <p className="rounded-md bg-red-50 p-2 text-sm text-red-700">{serverError}</p>
+              <p className="rounded-xl border border-danger-100 bg-danger-50 p-2 text-sm text-danger-700">{serverError}</p>
             )}
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               {isSubmitting ? "Signing in..." : "Sign in"}
@@ -80,6 +87,7 @@ export function Login() {
           </form>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

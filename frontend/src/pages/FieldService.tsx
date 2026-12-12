@@ -61,7 +61,7 @@ const PRIORITIES: { value: string; label: string }[] = [
 function statusBadgeClass(status: string): string {
   switch (status) {
     case "assigned": return "bg-slate-100 text-slate-700";
-    case "accepted": return "bg-blue-100 text-blue-700";
+    case "accepted": return "bg-primary-100 text-primary-700";
     case "in_progress": return "bg-amber-100 text-amber-700";
     case "completed": return "bg-green-100 text-green-700";
     case "cancelled": return "bg-red-100 text-red-700";
@@ -213,7 +213,7 @@ export function FieldService() {
   if (!canRead) return <NoAccess />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Field Service"
         subtitle="Work orders for field operations."
@@ -285,7 +285,7 @@ export function FieldService() {
             <button
               type="button"
               onClick={applyFilters}
-              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
             >
               Filter
             </button>

@@ -39,13 +39,13 @@ const PAGE_SIZE = 20;
 
 const STATUS_STYLES: Record<RfqStatus, string> = {
   draft: "bg-slate-200 text-slate-700",
-  issued: "bg-blue-100 text-blue-700",
+  issued: "bg-primary-100 text-primary-700",
   closed: "bg-green-100 text-green-700",
   cancelled: "bg-red-100 text-red-700",
 };
 
 const QUOTE_STATUS_STYLES: Record<SupplierQuote["status"], string> = {
-  received: "bg-blue-100 text-blue-700",
+  received: "bg-primary-100 text-primary-700",
   accepted: "bg-green-100 text-green-700",
   rejected: "bg-red-100 text-red-700",
 };
@@ -112,7 +112,7 @@ export function Rfqs() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Requests for Quotation"
         subtitle="Ask suppliers to bid on stock items, compare quotes and award the work."
@@ -158,7 +158,7 @@ export function Rfqs() {
             <button
               type="button"
               onClick={applyStatus}
-              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+              className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
             >
               Filter
             </button>

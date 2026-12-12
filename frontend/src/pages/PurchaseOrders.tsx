@@ -65,7 +65,7 @@ function statusBadgeClass(status: PurchaseOrderStatus): string {
     case "pending_approval":
       return "bg-amber-100 text-amber-700";
     case "approved":
-      return "bg-blue-100 text-blue-700";
+      return "bg-primary-100 text-primary-700";
     case "partially_received":
       return "bg-amber-100 text-amber-700";
     case "received":
@@ -251,7 +251,7 @@ export function PurchaseOrders() {
     addLineM.error;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Purchase Orders"
         subtitle="Order stock from suppliers and receive it into a warehouse."
@@ -294,7 +294,7 @@ export function PurchaseOrders() {
         <button
           type="button"
           onClick={applyFilters}
-          className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:bg-brand-dark"
+          className="h-9 rounded-md bg-brand px-3 text-sm font-medium text-white hover:brightness-110"
         >
           Filter
         </button>

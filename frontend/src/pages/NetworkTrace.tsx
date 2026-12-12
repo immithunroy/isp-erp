@@ -49,8 +49,8 @@ const TRACE_TYPE_OPTIONS: TraceTypeOption[] = [
 const NODE_KIND_CONFIG: Record<string, { label: string; border: string; badge: string }> = {
   customer: {
     label: "Customer",
-    border: "border-l-blue-500",
-    badge: "bg-blue-100 text-blue-700",
+    border: "border-l-primary-500",
+    badge: "bg-primary-100 text-primary-700",
   },
   network_asset: {
     label: "Network Asset",
@@ -246,7 +246,7 @@ export function NetworkTrace() {
       : [];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-6">
+    <div className="page space-y-4">
       <PageHeader
         title="Network Trace"
         subtitle="Trace the fiber path between customers, OLTs, and cores."

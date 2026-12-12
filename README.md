@@ -313,6 +313,21 @@ See [`isp-erp-prompt.txt`](./isp-erp-prompt.txt) for the full specification and
   statement summary, receivables/payables outstanding). Nav gated on
   the real accounting permission codes.
 
+
+## Frontend design system
+
+The web frontend uses the Quantum Broadband glass + emboss design
+language shared with `qb-bizbill`: deep-red primary (`#7a1218` ->
+`#d0202f`) with green (`#1f9d55`) accents, frosted-glass surfaces with
+emboss shadows and inset inputs, bundled Russo One / Source Sans Pro /
+Source Serif Pro fonts (no CDN), a dark-red left sidebar (collapsible
+on desktop, slide-over on mobile) with the Quantum `BrandMark`, and a
+glass sticky topbar. Color, shadow and z-index tokens live in
+`frontend/tailwind.config.js` and `frontend/src/index.css`; component
+classes (`.btn`, `.input`, `.card`, `.table`, `.badge`, `.stat`) are
+defined there too, so presentation changes do not touch API calls,
+routes or page data flow.
+
 ## Live deployment
 
 | | |

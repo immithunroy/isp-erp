@@ -4,7 +4,7 @@ export function Spinner({ className }: { className?: string }) {
       role="status"
       aria-label="Loading"
       className={
-        "inline-block h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-brand " +
+        "inline-block h-5 w-5 animate-spin rounded-full border-2 border-primary-600/25 border-t-primary-600 " +
         (className ?? "")
       }
     />

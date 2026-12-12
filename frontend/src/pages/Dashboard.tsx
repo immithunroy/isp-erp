@@ -20,7 +20,7 @@ export function Dashboard() {
   });
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
+    <div className="page space-y-6">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold">Dashboard</h1>
@@ -41,14 +41,14 @@ export function Dashboard() {
           {health.isLoading ? (
             <p className="text-sm text-slate-500">Checking services...</p>
           ) : health.isError ? (
-            <p className="text-sm text-red-600">Unable to reach backend health endpoint.</p>
+            <p className="text-sm text-danger-700">Unable to reach backend health endpoint.</p>
           ) : (
             <ul className="space-y-2">
               {health.data?.checks.map((c) => (
                 <li key={c.name} className="flex items-center justify-between text-sm">
                   <span className="capitalize">{c.name}</span>
                   <Badge
-                    className={c.status === "ok" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}
+                    className={c.status === "ok" ? "badge-success" : "badge-danger"}
                   >
                     {c.status}
                   </Badge>
@@ -77,9 +77,9 @@ export function Dashboard() {
         </CardContent>
       </Card>
 
-      <p className="text-xs text-slate-400">
-        Phase 1 foundation only. HRM, Network GIS, Inventory, Procurement and Accounting modules
-        arrive in later phases.
+      <p className="text-xs text-gray-400">
+        Core ERP, HRM, Mobile, Customers and Field Service, Network GIS and Trace, Inventory,
+        Procurement and Accounting (Phase 10) are complete.
       </p>
     </div>
   );
