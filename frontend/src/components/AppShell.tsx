@@ -65,9 +65,11 @@ const PROCUREMENT_ITEMS: NavItem[] = [
   { label: "RFQs", to: "/procurement/rfqs", permission: "procurement:rfq:read" },
 ];
 
-const FUTURE_GROUPS: { label: string; items: string[] }[] = [
-  { label: "Accounting", items: ["Chart of Accounts", "Journal", "Ledger", "Reports"] },
+const ACCOUNTING_ITEMS: NavItem[] = [
+  { label: "Accounting", to: "/accounting", permission: "accounting:accounts:read" },
 ];
+
+const FUTURE_GROUPS: { label: string; items: string[] }[] = [];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { hasPermission, user, logout } = useAuth();
@@ -97,6 +99,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     (item) => !item.permission || hasPermission(item.permission),
   );
   const visibleProcurement = PROCUREMENT_ITEMS.filter(
+    (item) => !item.permission || hasPermission(item.permission),
+  );
+  const visibleAccounting = ACCOUNTING_ITEMS.filter(
     (item) => !item.permission || hasPermission(item.permission),
   );
 
@@ -276,6 +281,29 @@ export function AppShell({ children }: { children: ReactNode }) {
               <ul className="mt-1 space-y-1">
                 {visibleProcurement.map((item) => (
                   <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) =>
+                        "block rounded px-2 py-1.5 text-slate-700 hover:bg-slate-100 " +
+                        (isActive ? "bg-slate-100 font-medium text-brand" : "")
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {visibleAccounting.length > 0 && (
+            <div>
+              <div className="px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                Accounting
+              </div>
+              <ul className="mt-1 space-y-1">
+                {visibleAccounting.map((item) => (
+                  <li key={item.label}>
                     <NavLink
                       to={item.to}
                       className={({ isActive }) =>

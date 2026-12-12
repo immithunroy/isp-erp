@@ -85,6 +85,15 @@ CORE_PERMISSIONS = [
     ("procurement:purchase_orders:read", "procurement", "Read PO approval chains"),
     ("procurement:purchase_orders:write", "procurement", "Submit POs for approval"),
     ("procurement:purchase_orders:approve", "procurement", "Decide PO approval levels"),
+    # Accounting (Phase 10)
+    ("accounting:accounts:read", "accounting", "Read chart of accounts"),
+    ("accounting:accounts:write", "accounting", "Create/update accounts"),
+    ("accounting:periods:read", "accounting", "Read fiscal periods"),
+    ("accounting:periods:write", "accounting", "Create/update/close fiscal periods"),
+    ("accounting:journals:read", "accounting", "Read journal entries"),
+    ("accounting:journals:write", "accounting", "Create/update draft journals"),
+    ("accounting:journals:post", "accounting", "Post/reverse journal entries"),
+    ("accounting:reports:read", "accounting", "Read ledger and financial reports"),
 ]
 
 ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "admin@isp-erp.example.com")

@@ -71,6 +71,8 @@ def db_engine():
                 "suppliers", "rfqs", "rfq_lines",
                 "supplier_quotes", "supplier_quote_lines",
                 "purchase_order_approvals",
+                # Accounting
+                "fiscal_periods", "accounts", "journal_entries", "journal_lines",
             }
         ])
     yield engine

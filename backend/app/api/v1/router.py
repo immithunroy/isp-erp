@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    accounting,
     audit,
     auth,
     customers,
@@ -61,6 +62,11 @@ api_router.include_router(inventory.items_router)
 api_router.include_router(inventory.stock_router)
 api_router.include_router(inventory.movements_router)
 api_router.include_router(inventory.purchase_orders_router)
+# Accounting (chart of accounts, journals, ledger, reports)
+api_router.include_router(accounting.periods_router)
+api_router.include_router(accounting.accounts_router)
+api_router.include_router(accounting.journals_router)
+api_router.include_router(accounting.reports_router)
 # Procurement (suppliers, RFQ, quotes, PO approvals)
 api_router.include_router(procurement.suppliers_router)
 api_router.include_router(procurement.rfqs_router)

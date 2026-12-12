@@ -1,3 +1,9 @@
+from app.models.accounting import (
+    Account,
+    FiscalPeriod,
+    JournalEntry,
+    JournalLine,
+)
 from app.models.core import (
     AuditLog,
     Branch,
@@ -101,6 +107,11 @@ __all__ = [
     "StockMovement",
     "PurchaseOrder",
     "PurchaseOrderLine",
+    # accounting
+    "Account",
+    "FiscalPeriod",
+    "JournalEntry",
+    "JournalLine",
     # procurement
     "Supplier",
     "Rfq",

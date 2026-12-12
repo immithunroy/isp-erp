@@ -14,7 +14,7 @@ See [`isp-erp-prompt.txt`](./isp-erp-prompt.txt) for the full specification and
 [`docs/architecture.md`](./docs/architecture.md) /
 [`docs/database-design.md`](./docs/database-design.md) for the design.
 
-## Current status: **Phase 9 — Procurement**
+## Current status: **Phase 10 — Accounting**
 
 ### Phase 1 — Foundation (complete)
 - Repository scaffold (mono-repo): `backend/`, `frontend/`.
@@ -275,6 +275,44 @@ See [`isp-erp-prompt.txt`](./isp-erp-prompt.txt) for the full specification and
   reports the new `pending_approval` status. Nav gated on the real
   procurement permission codes.
 
+
+### Phase 10 — Accounting (complete)
+- **Chart of accounts** — org-scoped unique code, account type
+  (`asset`/`liability`/`equity`/`income`/`expense`) and kind
+  (`cash`/`bank`/`accounts_receivable`/`accounts_payable`/`inventory`/
+  `other`), optional parent account, active flag. An account with
+  journal lines cannot be deleted (409); deactivate it instead.
+- **Fiscal periods** — org-scoped code, date range, `open`/`closed`
+  status with close-out metadata. Overlapping periods for an
+  organization are rejected, and nothing posts into a closed period.
+- **Double-entry journals** — draft entries with dynamic lines
+  (account, debit xor credit, optional subledger party). Posting
+  requires at least two lines and total debit == total credit.
+  Posted entries are immutable: no edit, no delete, no re-post —
+  corrections go through a reversal entry, which mirrors the lines,
+  marks the original `reversed`, and links both ways.
+- **Ledger and reports** — per-account ledger with running balance
+  (normal-balance aware), trial balance, income statement
+  (income minus expenses = net income), and balance sheet
+  (assets = liabilities + equity + retained earnings). All reports
+  read posted/reversed entries only.
+- **Receivables and payables** — outstanding balance per party
+  (customer/supplier/employee) derived from lines on the
+  `accounts_receivable` / `accounts_payable` control accounts.
+- **8 new permission codes** (`accounting:accounts:read/write`,
+  `periods:read/write`, `journals:read/write/post`,
+  `reports:read`); every change is audit-tracked.
+- **15 new backend tests** (126 total), covering balanced posting,
+  immutability, reversal, closed-period blocking, ledger running
+  balances, receivable/payable outstanding amounts, and that the
+  trial balance and balance sheet balance.
+- **Frontend**: Accounting page with organization switcher and three
+  tabs — chart of accounts (add/delete), journal entries (create
+  draft with dynamic lines showing debit/credit totals, post,
+  reverse, delete drafts), and reports (trial balance, income
+  statement summary, receivables/payables outstanding). Nav gated on
+  the real accounting permission codes.
+
 ## Live deployment
 
 | | |
@@ -415,7 +453,7 @@ npm run dev
 ## Tests
 
 ```bash
-# backend (111 tests)
+# backend (126 tests)
 cd backend && pytest -q
 # frontend (6 tests)
 cd frontend && npm test -- --run
@@ -440,7 +478,7 @@ GitHub Actions (`.github/workflows/ci.yml`):
 | 7 | ✅ Complete | Network Trace (customer→OLT, OLT→customer, core trace) |
 | 8 | ✅ Complete | Inventory (warehouses, stock items, stock levels, movements, purchase orders) |
 | 9 | ✅ Complete | Procurement (suppliers, RFQ, supplier quotes, quote→PO conversion, multi-level PO approvals) |
-| 10 | Pending | Accounting |
+| 10 | ✅ Complete | Accounting (chart of accounts, journals/ledger, receivables/payables, reports) |
 | 11 | Pending | Operational Billing |
 | 12 | Pending | Reporting + hardening |
 

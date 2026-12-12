@@ -26,6 +26,7 @@ import { StockItems } from "./pages/StockItems";
 import { PurchaseOrders } from "./pages/PurchaseOrders";
 import { Suppliers } from "./pages/Suppliers";
 import { Rfqs } from "./pages/Rfqs";
+import { Accounting } from "./pages/Accounting";
 import { AppShell } from "./components/AppShell";
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -289,6 +290,16 @@ export default function App() {
           <Protected>
             <AppShell>
               <Rfqs />
+            </AppShell>
+          </Protected>
+        }
+      />
+      <Route
+        path="/accounting"
+        element={
+          <Protected>
+            <AppShell>
+              <Accounting />
             </AppShell>
           </Protected>
         }
